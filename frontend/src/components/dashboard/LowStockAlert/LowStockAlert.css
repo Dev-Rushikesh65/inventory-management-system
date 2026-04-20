@@ -1,0 +1,56 @@
+.low-stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.low-stock-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--light-bg);
+  border-radius: var(--radius);
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.product-sku {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.stock-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.stock-quantity {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.stock-quantity.warning {
+  color: var(--warning-color);
+}
+
+.stock-quantity.critical {
+  color: var(--danger-color);
+}
+
+.min-level {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

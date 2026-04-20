@@ -1,0 +1,31 @@
+export const ROLES = {
+  ADMIN: 'ADMIN',
+  STAFF: 'STAFF',
+};
+
+export const ORDER_STATUS = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+};
+
+export const QUOTATION_STATUS = {
+  DRAFT: 'DRAFT',
+  SENT: 'SENT',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+};
+
+export const INQUIRY_STATUS = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  CLOSED: 'CLOSED',
+};
+
+export const STOCK_MOVEMENT_TYPE = {
+  IN: 'IN',
+  OUT: 'OUT',
+};
+
+export const ITEMS_PER_PAGE = 10;

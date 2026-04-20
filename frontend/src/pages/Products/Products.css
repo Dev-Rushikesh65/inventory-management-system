@@ -1,0 +1,39 @@
+.products-page {
+  max-width: 1400px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  color: var(--text-primary);
+}
+
+.form-card {
+  margin-bottom: 24px;
+}
+
+.form-card h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.search-input {
+  max-width: 300px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
