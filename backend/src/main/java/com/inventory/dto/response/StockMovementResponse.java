@@ -26,4 +26,23 @@ public class StockMovementResponse {
     private Long referenceId;
     private String createdBy;
     private LocalDateTime createdAt;
+
+    public static StockMovementResponse fromEntity(com.inventory.entity.StockMovement movement) {
+        if (movement == null) return null;
+        return StockMovementResponse.builder()
+                .id(movement.getId())
+                .productId(movement.getProduct().getId())
+                .productName(movement.getProduct().getName())
+                .productSku(movement.getProduct().getSku())
+                .movementType(movement.getMovementType())
+                .quantity(movement.getQuantity())
+                .previousQuantity(movement.getPreviousQuantity())
+                .newQuantity(movement.getNewQuantity())
+                .notes(movement.getNotes())
+                .referenceType(movement.getReferenceType())
+                .referenceId(movement.getReferenceId())
+                .createdBy(movement.getCreatedBy() != null ? movement.getCreatedBy().getName() : "System")
+                .createdAt(movement.getCreatedAt())
+                .build();
+    }
 }

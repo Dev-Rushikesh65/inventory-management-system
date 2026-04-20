@@ -1,5 +1,6 @@
 package com.inventory.service;
 
+import com.inventory.dto.response.ProductResponse;
 import com.inventory.dto.response.StockMovementResponse;
 import com.inventory.entity.Product;
 import com.inventory.entity.User;
@@ -19,17 +20,22 @@ public class InventoryService {
     private final ProductRepository productRepository;
     private final StockMovementService stockMovementService;
 
-    public List<Product> getAllInventory() {
-        return productRepository.findAll();
+    public List<ProductResponse> getAllInventory() {
+        return productRepository.findAll().stream()
+                .map(ProductResponse::fromEntity)
+                .collect(Collectors.toList());
     }
 
-    public Product getProductInventory(Long id) {
+    public ProductResponse getProductInventory(Long id) {
         return productRepository.findById(id)
+                .map(ProductResponse::fromEntity)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
     }
 
-    public List<Product> getLowStockItems() {
-        return productRepository.findLowStockProducts();
+    public List<ProductResponse> getLowStockItems() {
+        return productRepository.findLowStockProducts().stream()
+                .map(ProductResponse::fromEntity)
+                .collect(Collectors.toList());
     }
 
     @Transactional
@@ -45,7 +51,7 @@ public class InventoryService {
         int previousQuantity = product.getQuantity();
         int adjustment = quantity - previousQuantity;
 
-        return stockMovementService.adjustStock(productId, adjustment, notes, user);
+        return stockMovementService.toResponse(stockMovementService.adjustStock(productId, adjustment, notes, user));
     }
 
     @Transactional
@@ -55,7 +61,7 @@ public class InventoryService {
             String notes,
             User user) {
 
-        return stockMovementService.logMovement(
+        return stockMovementService.toResponse(stockMovementService.logMovement(
                 productId,
                 StockMovementType.IN,
                 quantity,
@@ -63,7 +69,7 @@ public class InventoryService {
                 user,
                 "MANUAL",
                 null
-        );
+        ));
     }
 
     @Transactional
@@ -73,7 +79,7 @@ public class InventoryService {
             String notes,
             User user) {
 
-        return stockMovementService.logMovement(
+        return stockMovementService.toResponse(stockMovementService.logMovement(
                 productId,
                 StockMovementType.OUT,
                 quantity,
@@ -81,7 +87,7 @@ public class InventoryService {
                 user,
                 "MANUAL",
                 null
-        );
+        ));
     }
 
     @Transactional

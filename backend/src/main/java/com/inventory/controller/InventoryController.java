@@ -1,5 +1,6 @@
 package com.inventory.controller;
 
+import com.inventory.dto.response.ProductResponse;
 import com.inventory.dto.response.StockMovementResponse;
 import com.inventory.entity.Product;
 import com.inventory.security.UserPrincipal;
@@ -21,17 +22,17 @@ public class InventoryController {
     private final InventoryService inventoryService;
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAllInventory() {
+    public ResponseEntity<List<ProductResponse>> getAllInventory() {
         return ResponseEntity.ok(inventoryService.getAllInventory());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductInventory(@PathVariable Long id) {
+    public ResponseEntity<ProductResponse> getProductInventory(@PathVariable Long id) {
         return ResponseEntity.ok(inventoryService.getProductInventory(id));
     }
 
     @GetMapping("/low-stock")
-    public ResponseEntity<List<Product>> getLowStockItems() {
+    public ResponseEntity<List<ProductResponse>> getLowStockItems() {
         return ResponseEntity.ok(inventoryService.getLowStockItems());
     }
 

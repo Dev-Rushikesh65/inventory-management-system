@@ -23,4 +23,20 @@ public class ProductResponse {
     private Boolean lowStock;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    public static ProductResponse fromEntity(com.inventory.entity.Product product) {
+        if (product == null) return null;
+        return ProductResponse.builder()
+                .id(product.getId())
+                .name(product.getName())
+                .sku(product.getSku())
+                .price(product.getPrice())
+                .quantity(product.getQuantity())
+                .category(product.getCategory())
+                .minStockLevel(product.getMinStockLevel())
+                .lowStock(product.isLowStock())
+                .createdAt(product.getCreatedAt())
+                .updatedAt(product.getUpdatedAt())
+                .build();
+    }
 }

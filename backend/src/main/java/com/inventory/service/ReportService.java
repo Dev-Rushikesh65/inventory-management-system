@@ -1,5 +1,9 @@
 package com.inventory.service;
 
+import com.inventory.dto.response.InquiryResponse;
+import com.inventory.dto.response.OrderResponse;
+import com.inventory.dto.response.ProductResponse;
+import com.inventory.dto.response.StockMovementResponse;
 import com.inventory.entity.Order;
 import com.inventory.entity.Product;
 import com.inventory.entity.StockMovement;
@@ -17,6 +21,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -45,7 +50,7 @@ public class ReportService {
         report.put("lowStockValue", lowStockValue);
         report.put("totalProducts", products.size());
         report.put("lowStockProducts", products.stream().filter(Product::isLowStock).count());
-        report.put("products", products);
+        report.put("products", products.stream().map(ProductResponse::fromEntity).collect(Collectors.toList()));
 
         return report;
     }
@@ -55,7 +60,7 @@ public class ReportService {
 
         Map<String, Object> report = new HashMap<>();
         report.put("count", lowStockProducts.size());
-        report.put("products", lowStockProducts);
+        report.put("products", lowStockProducts.stream().map(ProductResponse::fromEntity).collect(Collectors.toList()));
         report.put("generatedAt", LocalDateTime.now());
 
         return report;
@@ -94,7 +99,7 @@ public class ReportService {
         report.put("totalIn", totalIn);
         report.put("totalOut", totalOut);
         report.put("netChange", totalIn - totalOut);
-        report.put("movements", movements);
+        report.put("movements", movements.stream().map(StockMovementResponse::fromEntity).collect(Collectors.toList()));
 
         return report;
     }
@@ -130,7 +135,7 @@ public class ReportService {
         report.put("cancelledOrders", cancelledOrders);
         report.put("totalRevenue", totalRevenue);
         report.put("pendingValue", pendingValue);
-        report.put("orders", allOrders);
+        report.put("orders", allOrders.stream().map(OrderResponse::fromEntity).collect(Collectors.toList()));
 
         return report;
     }

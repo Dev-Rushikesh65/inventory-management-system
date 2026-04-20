@@ -116,7 +116,7 @@ public class StockMovementService {
         return stockMovementRepository.save(movement);
     }
 
-    private StockMovementResponse toResponse(StockMovement movement) {
+    public StockMovementResponse toResponse(StockMovement movement) {
         return StockMovementResponse.builder()
                 .id(movement.getId())
                 .productId(movement.getProduct().getId())

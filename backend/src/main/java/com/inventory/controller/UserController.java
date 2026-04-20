@@ -1,6 +1,7 @@
 package com.inventory.controller;
 
 import com.inventory.dto.request.RegisterRequest;
+import com.inventory.dto.response.UserResponse;
 import com.inventory.entity.User;
 import com.inventory.enums.Role;
 import com.inventory.security.UserPrincipal;
@@ -12,6 +13,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/users")
@@ -22,41 +24,44 @@ public class UserController {
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<User>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
+    public ResponseEntity<List<UserResponse>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers().stream()
+                .map(UserResponse::fromEntity)
+                .collect(Collectors.toList()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
+    public ResponseEntity<UserResponse> getUserById(@PathVariable Long id) {
         return userService.getUserById(id)
+                .map(UserResponse::fromEntity)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<User> createUser(@RequestBody RegisterRequest request) {
+    public ResponseEntity<UserResponse> createUser(@RequestBody RegisterRequest request) {
         User user = userService.createUser(
                 request.getName(),
                 request.getEmail(),
                 request.getPassword(),
                 request.getRole()
         );
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(UserResponse.fromEntity(user));
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<User> updateUser(
-            @PathVariable Long id,
-            @RequestBody RegisterRequest request) {
+    public ResponseEntity<UserResponse> updateUser(
+             @PathVariable Long id,
+             @RequestBody RegisterRequest request) {
         User user = userService.updateUser(
                 id,
                 request.getName(),
                 request.getEmail(),
                 request.getRole()
         );
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(UserResponse.fromEntity(user));
     }
 
     @DeleteMapping("/{id}")
@@ -67,12 +72,12 @@ public class UserController {
     }
 
     @PutMapping("/{id}/password")
-    public ResponseEntity<User> updatePassword(
+    public ResponseEntity<UserResponse> updatePassword(
             @PathVariable Long id,
             @RequestParam String oldPassword,
             @RequestParam String newPassword,
             @AuthenticationPrincipal UserPrincipal currentUser) {
         User user = userService.updateUserPassword(id, oldPassword, newPassword, currentUser.getUser());
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(UserResponse.fromEntity(user));
     }
 }

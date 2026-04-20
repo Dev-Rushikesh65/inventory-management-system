@@ -51,18 +51,15 @@ public class PdfExporter {
             addTableHeader(table, new String[]{"ID", "Name", "SKU", "Price", "Qty", "Category", "Min Stock"});
 
             for (Product product : products) {
-                table.addCell(new Cell().add(new Paragraph(String.valueOf(product.getId()))));
-                table.addCell(new Cell().add(new Paragraph(product.getName())));
-                table.addCell(new Cell().add(new Paragraph(product.getSku())));
-                table.addCell(new Cell().add(new Paragraph(product.getPrice().toString())));
-                table.addCell(new Cell().add(new Paragraph(String.valueOf(product.getQuantity()))));
-                table.addCell(new Cell().add(new Paragraph(product.getCategory() != null ? product.getCategory() : "N/A")));
-                table.addCell(new Cell().add(new Paragraph(String.valueOf(product.getMinStockLevel()))));
-
-                if (product.isLowStock()) {
-                    table.getCells().subList(table.getCells().size() - 7, table.getCells().size())
-                            .forEach(cell -> cell.setBackgroundColor(LOW_STOCK_BG));
-                }
+                boolean isLowStock = product.isLowStock();
+                
+                table.addCell(createStyledCell(String.valueOf(product.getId()), isLowStock));
+                table.addCell(createStyledCell(product.getName(), isLowStock));
+                table.addCell(createStyledCell(product.getSku(), isLowStock));
+                table.addCell(createStyledCell(product.getPrice().toString(), isLowStock));
+                table.addCell(createStyledCell(String.valueOf(product.getQuantity()), isLowStock));
+                table.addCell(createStyledCell(product.getCategory() != null ? product.getCategory() : "N/A", isLowStock));
+                table.addCell(createStyledCell(String.valueOf(product.getMinStockLevel()), isLowStock));
             }
 
             document.add(table);
@@ -126,6 +123,14 @@ public class PdfExporter {
             log.error("Error exporting low stock report to PDF", e);
             throw new RuntimeException("Failed to export PDF", e);
         }
+    }
+
+    private Cell createStyledCell(String text, boolean isLowStock) {
+        Cell cell = new Cell().add(new Paragraph(text != null ? text : ""));
+        if (isLowStock) {
+            cell.setBackgroundColor(LOW_STOCK_BG);
+        }
+        return cell;
     }
 
     private void addTableHeader(Table table, String[] headers) {

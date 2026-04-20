@@ -45,5 +45,42 @@ public class OrderResponse {
         private Integer quantity;
         private BigDecimal unitPrice;
         private BigDecimal totalPrice;
+
+        public static OrderItemResponse fromEntity(com.inventory.entity.OrderItem item) {
+            if (item == null) return null;
+            return OrderItemResponse.builder()
+                    .id(item.getId())
+                    .productId(item.getProduct().getId())
+                    .productName(item.getProduct().getName())
+                    .productSku(item.getProduct().getSku())
+                    .quantity(item.getQuantity())
+                    .unitPrice(item.getUnitPrice())
+                    .totalPrice(item.getTotalPrice())
+                    .build();
+        }
+    }
+
+    public static OrderResponse fromEntity(com.inventory.entity.Order order) {
+        if (order == null) return null;
+        return OrderResponse.builder()
+                .id(order.getId())
+                .orderNumber(order.getOrderNumber())
+                .customerName(order.getCustomerName())
+                .customerEmail(order.getCustomerEmail())
+                .customerPhone(order.getCustomerPhone())
+                .subtotal(order.getSubtotal())
+                .taxRate(order.getTaxRate())
+                .taxAmount(order.getTaxAmount())
+                .total(order.getTotal())
+                .status(order.getStatus())
+                .notes(order.getNotes())
+                .shippedDate(order.getShippedDate())
+                .completedDate(order.getCompletedDate())
+                .createdAt(order.getCreatedAt())
+                .updatedAt(order.getUpdatedAt())
+                .items(order.getItems().stream()
+                        .map(OrderItemResponse::fromEntity)
+                        .collect(java.util.stream.Collectors.toList()))
+                .build();
     }
 }

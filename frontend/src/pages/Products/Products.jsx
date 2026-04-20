@@ -18,7 +18,8 @@ function Products() {
   const loadProducts = async () => {
     try {
       const data = await productService.getAll();
-      setProducts(data);
+      console.log('API Response (Products):', data);
+      setProducts(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('Failed to load products:', error);
     } finally {
@@ -159,7 +160,7 @@ function Products() {
                   <td>{product.sku}</td>
                   <td>{product.name}</td>
                   <td>{product.category || '-'}</td>
-                  <td>${product.price?.toFixed(2)}</td>
+                  <td>${Number(product.price || 0).toFixed(2)}</td>
                   <td>{product.quantity}</td>
                   <td>
                     {product.lowStock ? (
