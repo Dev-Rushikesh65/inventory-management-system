@@ -13,10 +13,10 @@ function Sidebar({ open }) {
     { path: '/inquiries', label: 'Inquiries', icon: '💬' },
     { path: '/quotations', label: 'Quotations', icon: '📝' },
     { path: '/orders', label: 'Orders', icon: '🛒' },
-    { path: '/reports', label: 'Reports', icon: '📈' },
   ];
 
   if (isAdmin) {
+    menuItems.push({ path: '/reports', label: 'Reports', icon: '📈' });
     menuItems.push({ path: '/users', label: 'Users', icon: '👥' });
   }
 

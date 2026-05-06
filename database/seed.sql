@@ -2,11 +2,11 @@
 
 -- Insert Admin User (password: admin123)
 INSERT INTO users (name, email, password, role) VALUES
-('System Admin', 'admin@inventory.com', '$2a$10$N5XKj8cX5zZ5qK5zK5zK5eY5zK5zK5zK5zK5zK5zK5zK5zK5zK5zK', 'ADMIN');
+('System Admin', 'admin@inventory.com', '$2a$10$YVTdjFtgsj9NwPVm4mhY6.vJmCFyl5GySrrQJE8khzd3rn06GZsB.', 'ADMIN');
 
 -- Insert Staff User (password: staff123)
 INSERT INTO users (name, email, password, role) VALUES
-('John Staff', 'staff@inventory.com', '$2a$10$N5XKj8cX5zZ5qK5zK5zK5eY5zK5zK5zK5zK5zK5zK5zK5zK5zK5zK', 'STAFF');
+('John Staff', 'staff@inventory.com', '$2a$10$48zY7Rca2GUd/B50tX8S/uFIds7HeCaC9ZhWihus6YLb7R9ecAQiu', 'STAFF');
 
 -- Insert Sample Products
 INSERT INTO products (name, sku, price, quantity, category, min_stock_level) VALUES

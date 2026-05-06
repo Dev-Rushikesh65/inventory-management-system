@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import './Login.css';
 
@@ -19,7 +19,7 @@ function Login() {
       await login(formData.email, formData.password);
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      setError(err.response?.data?.message || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }
@@ -27,25 +27,33 @@ function Login() {
 
   return (
     <div className="login-container">
+      <div className="login-background-blobs">
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+      </div>
+      
       <div className="login-card">
         <div className="login-header">
-          <span className="login-logo">📦</span>
-          <h1>Inventory Management</h1>
-          <p>Sign in to your account</p>
+          <Link to="/" className="back-link">← Back to Home</Link>
+          <div className="logo-wrapper">
+            <span className="login-logo">📦</span>
+          </div>
+          <h1>Welcome Back</h1>
+          <p>Sign in to manage your inventory and orders</p>
         </div>
 
         {error && <div className="alert alert-error">{error}</div>}
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Email Address</label>
             <input
               type="email"
               id="email"
               className="form-control"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              placeholder="Enter your email"
+              placeholder="admin@inventory.com"
               required
             />
           </div>
@@ -58,22 +66,30 @@ function Login() {
               className="form-control"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="Enter your password"
+              placeholder="••••••••"
               required
             />
           </div>
 
           <button type="submit" className="btn btn-primary login-btn" disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading ? (
+              <span className="btn-content">
+                <span className="spinner-small"></span> Signing in...
+              </span>
+            ) : 'Sign In'}
           </button>
         </form>
 
         <div className="login-footer">
-          <p className="demo-credentials">
-            <strong>Demo Credentials:</strong><br />
-            Admin: admin@inventory.com / admin123<br />
-            Staff: staff@inventory.com / staff123
-          </p>
+          <div className="demo-credentials-box">
+            <h4>Demo Access</h4>
+            <div className="credential-item">
+              <span>Admin:</span> <code>admin@inventory.com</code> / <code>admin123</code>
+            </div>
+            <div className="credential-item">
+              <span>Staff:</span> <code>staff@inventory.com</code> / <code>staff123</code>
+            </div>
+          </div>
         </div>
       </div>
     </div>

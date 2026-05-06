@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import orderService from '../../services/orderService';
+import { formatCurrency } from '../../utils/formatters';
 import './Orders.css';
 
 function Orders() {
@@ -50,7 +51,7 @@ function Orders() {
                 <tr key={order.id}>
                   <td>{order.orderNumber}</td>
                   <td>{order.customerName}</td>
-                  <td>${order.total?.toFixed(2)}</td>
+                  <td>{formatCurrency(order.total || 0)}</td>
                   <td>
                     <span className={`badge badge-${getStatusColor(order.status)}`}>
                       {order.status}

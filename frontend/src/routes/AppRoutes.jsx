@@ -11,19 +11,22 @@ import Reports from '../pages/Reports';
 import Users from '../pages/Users';
 import NotFound from '../pages/NotFound';
 
+import { useAuth } from '../context/AuthContext';
+
 function AppRoutes() {
+  const { isAdmin } = useAuth();
+
   return (
     <MainLayout>
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/products" element={<Products />} />
         <Route path="/inventory" element={<Inventory />} />
         <Route path="/inquiries" element={<Inquiries />} />
         <Route path="/quotations" element={<Quotations />} />
         <Route path="/orders" element={<Orders />} />
-        <Route path="/reports" element={<Reports />} />
-        <Route path="/users" element={<Users />} />
+        <Route path="/reports" element={isAdmin ? <Reports /> : <Navigate to="/dashboard" />} />
+        <Route path="/users" element={isAdmin ? <Users /> : <Navigate to="/dashboard" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </MainLayout>

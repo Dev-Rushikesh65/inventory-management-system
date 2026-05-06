@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import productService from '../../services/productService';
+import { formatCurrency } from '../../utils/formatters';
 import './Products.css';
 
 function Products() {
@@ -160,7 +161,7 @@ function Products() {
                   <td>{product.sku}</td>
                   <td>{product.name}</td>
                   <td>{product.category || '-'}</td>
-                  <td>${Number(product.price || 0).toFixed(2)}</td>
+                  <td>{formatCurrency(product.price || 0)}</td>
                   <td>{product.quantity}</td>
                   <td>
                     {product.lowStock ? (

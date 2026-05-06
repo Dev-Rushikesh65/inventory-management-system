@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import quotationService from '../../services/quotationService';
+import { formatCurrency } from '../../utils/formatters';
 import './Quotations.css';
 
 function Quotations() {
@@ -50,7 +51,7 @@ function Quotations() {
                 <tr key={q.id}>
                   <td>{q.quotationNumber}</td>
                   <td>{q.customerName}</td>
-                  <td>${q.total?.toFixed(2)}</td>
+                  <td>{formatCurrency(q.total || 0)}</td>
                   <td>
                     <span className={`badge badge-${getStatusColor(q.status)}`}>
                       {q.status}

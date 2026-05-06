@@ -4,11 +4,14 @@ import productService from '../../services/productService';
 import orderService from '../../services/orderService';
 import inquiryService from '../../services/inquiryService';
 import reportService from '../../services/reportService';
+import { useAuth } from '../../context/AuthContext';
+import { formatCurrency } from '../../utils/formatters';
 import StatsCard from '../../components/dashboard/StatsCard';
 import LowStockAlert from '../../components/dashboard/LowStockAlert';
 import './Dashboard.css';
 
 function Dashboard() {
+  const { isAdmin } = useAuth();
   const [stats, setStats] = useState({
     totalProducts: 0,
     lowStockItems: 0,
@@ -26,13 +29,23 @@ function Dashboard() {
 
   const loadDashboardData = async () => {
     try {
-      const [products, lowStock, orders, inquiries, inventoryReport] = await Promise.all([
+      const dataPromises = [
         productService.getAll(),
         productService.getLowStock(),
         orderService.getAll(),
         inquiryService.getAll(),
-        reportService.getInventoryValue(),
-      ]);
+      ];
+
+      if (isAdmin) {
+        dataPromises.push(reportService.getInventoryValue());
+      }
+
+      const results = await Promise.all(dataPromises);
+      const products = results[0];
+      const lowStock = results[1];
+      const orders = results[2];
+      const inquiries = results[3];
+      const inventoryReport = isAdmin ? results[4] : { totalValue: 0 };
 
       setStats({
         totalProducts: products.length,
@@ -97,10 +110,12 @@ function Dashboard() {
         />
       </div>
 
-      <div className="inventory-value-card card">
-        <h2>Total Inventory Value</h2>
-        <p className="value">${stats.totalInventoryValue?.toFixed(2) || '0.00'}</p>
-      </div>
+      {isAdmin && (
+        <div className="inventory-value-card card">
+          <h2>Total Inventory Value</h2>
+          <p className="value">{formatCurrency(stats.totalInventoryValue || 0)}</p>
+        </div>
+      )}
 
       <div className="dashboard-grid">
         <div className="card low-stock-card">
@@ -135,7 +150,7 @@ function Dashboard() {
                   <tr key={order.id}>
                     <td>{order.orderNumber}</td>
                     <td>{order.customerName}</td>
-                    <td>${order.total?.toFixed(2)}</td>
+                    <td>{formatCurrency(order.total || 0)}</td>
                     <td>
                       <span className={`badge badge-${getStatusColor(order.status)}`}>
                         {order.status}

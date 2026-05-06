@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import reportService from '../../services/reportService';
+import { formatCurrency } from '../../utils/formatters';
 import './Reports.css';
 
 function Reports() {
@@ -90,7 +91,7 @@ function Reports() {
               </div>
               <div className="summary-item">
                 <span className="label">Total Value</span>
-                <span className="value">${reportData.totalValue?.toFixed(2)}</span>
+                <span className="value">{formatCurrency(reportData.totalValue || 0)}</span>
               </div>
               <div className="summary-item">
                 <span className="label">Low Stock Items</span>
@@ -138,7 +139,7 @@ function Reports() {
               </div>
               <div className="summary-item">
                 <span className="label">Total Revenue</span>
-                <span className="value">${reportData.totalRevenue?.toFixed(2)}</span>
+                <span className="value">{formatCurrency(reportData.totalRevenue || 0)}</span>
               </div>
               <div className="summary-item">
                 <span className="label">Pending Orders</span>
